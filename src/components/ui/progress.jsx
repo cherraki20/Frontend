@@ -1,0 +1,30 @@
+import * as React from "react";
+import * as ProgressPrimitive from "@radix-ui/react-progress";
+import { cn } from "@/lib/utils"; // change to a relative path if you don't use "@"
+
+const Progress = React.forwardRef(function Progress(
+  { className, value = 0, ...props },
+  ref
+) {
+  const clamped = Math.max(0, Math.min(100, Number(value) || 0));
+
+  return (
+    <ProgressPrimitive.Root
+      ref={ref}
+      value={clamped}
+      className={cn(
+        "relative h-4 w-full overflow-hidden rounded-full bg-secondary",
+        className
+      )}
+      {...props}
+    >
+      <ProgressPrimitive.Indicator
+        className="h-full w-full flex-1 bg-primary transition-all"
+        style={{ transform: `translateX(-${100 - clamped}%)` }}
+      />
+    </ProgressPrimitive.Root>
+  );
+});
+Progress.displayName = "Progress";
+
+export { Progress };
