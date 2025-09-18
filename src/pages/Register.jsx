@@ -87,6 +87,7 @@ const Register = () => {
 
     const userData = {
       email: basicData.email,
+       password: basicData.password,
       type: userType,
       name:
         userType === 'student'
@@ -94,6 +95,7 @@ const Register = () => {
           : companyData.companyName,
       profile: userType === 'student' ? studentData : companyData
     };
+    console.log(userData)
 
     try {
       const success = await register(userData);

@@ -44,7 +44,32 @@ export function useAuthProvider() {
     window.location.href = "/login";
   };
 
-  return { user, login, logout };
+  const register = async (userData) => {
+    try {
+      // Ensure email and password are present
+      const payload = {
+        email: userData.email,
+        password: userData.password,
+        type: userData.type,
+        name: userData.name,
+        profile: userData.profile
+      };
+      const { data } = await api.post("/auth/register", payload);
+      // Save user and token if registration returns them
+      if (data.user && data.token) {
+        const normalized = { ...data.user, type: data.user.type || data.user.role };
+        localStorage.setItem("token", data.token);
+        saveUser(normalized);
+        return true;
+      }
+      return false;
+    } catch (e) {
+      console.error("REGISTER_ERR", e?.response?.status, e?.response?.data);
+      return false;
+    }
+  };
+
+  return { user, login, logout, register };
 }
 
 export function useAuth() {
